@@ -134,7 +134,7 @@ const TeacherDashboard: React.FC = () => {
             <Row gutter={[24, 24]}>
                 <Col xs={24} lg={16}>
                     <Card title="Student Performance (Class 5A)" bordered={false} style={{ borderRadius: 12 }}>
-                        <Table dataSource={students} columns={columns} pagination={false} />
+                        <Table dataSource={students} columns={columns} pagination={false} scroll={{ x: true }} />
                     </Card>
                 </Col>
                 <Col xs={24} lg={8}>
