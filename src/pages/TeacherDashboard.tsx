@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, Row, Col, Statistic, Table, Button, Progress, Avatar } from 'antd';
-import { Users, BookOpen, CheckSquare, Clock, Plus, Sparkles } from 'lucide-react';
+import { Users, BookOpen, CheckSquare, Clock, Plus } from 'lucide-react';
 import TeacherCopilot from '../components/TeacherCopilot';
 
 const { Title, Paragraph } = Typography;

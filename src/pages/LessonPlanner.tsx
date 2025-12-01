@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Typography, Card, Form, Input, Select, Button, Timeline, Tag, Spin, Row, Col } from 'antd';
+import { Typography, Card, Form, Input, Select, Button, Timeline, Spin, Row, Col } from 'antd';
 import { BookOpen, Clock, CheckCircle, Sparkles, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

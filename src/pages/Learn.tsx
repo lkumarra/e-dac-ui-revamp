@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, Row, Col, Button, Modal, Breadcrumb } from 'antd';
-import { ArrowLeft, PlayCircle, ChevronRight, Star, Camera } from 'lucide-react';
+import { ArrowLeft, PlayCircle, ChevronRight, Camera } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Flipbook from '../components/Flipbook';
 import StudyBuddy from '../components/StudyBuddy';
@@ -10,6 +10,7 @@ import type { Subject, Chapter } from '../data/mockData';
 const { Title, Paragraph } = Typography;
 
 const Learn: React.FC = () => {
+    const navigate = useNavigate();
     const [selectedClass, setSelectedClass] = React.useState<string | null>(null);
     const [selectedSubject, setSelectedSubject] = React.useState<Subject | null>(null);
     const [selectedChapter, setSelectedChapter] = React.useState<Chapter | null>(null);

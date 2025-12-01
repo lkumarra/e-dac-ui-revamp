@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Typography, Card, Button, Upload, Steps, Spin, Alert } from 'antd';
-import { Camera, Upload as UploadIcon, CheckCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Camera, Upload as UploadIcon, CheckCircle, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const { Title, Paragraph, Text } = Typography;
 const { Dragger } = Upload;
-const { Step } = Steps;
 
 const SnapSolve: React.FC = () => {
     const navigate = useNavigate();
@@ -48,11 +47,15 @@ const SnapSolve: React.FC = () => {
                 </Paragraph>
             </div>
 
-            <Steps current={step} style={{ marginBottom: 48 }}>
-                <Step title="Upload" icon={<UploadIcon />} />
-                <Step title="Analyze" icon={analyzing ? <Spin /> : <SparklesIcon />} />
-                <Step title="Solution" icon={<CheckCircle />} />
-            </Steps>
+            <Steps
+                current={step}
+                style={{ marginBottom: 48 }}
+                items={[
+                    { title: 'Upload', icon: <UploadIcon /> },
+                    { title: 'Analyze', icon: analyzing ? <Spin /> : <SparklesIcon /> },
+                    { title: 'Solution', icon: <CheckCircle /> }
+                ]}
+            />
 
             <Card style={{ borderRadius: 16, boxShadow: '0 8px 24px rgba(0,0,0,0.1)', overflow: 'hidden' }}>
                 {step === 0 && (
