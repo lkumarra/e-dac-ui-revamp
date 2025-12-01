@@ -11,6 +11,8 @@ import Post from './pages/Post';
 import TeacherDashboard from './pages/TeacherDashboard';
 import AssignmentGenerator from './pages/AssignmentGenerator';
 import QuizGenerator from './pages/QuizGenerator';
+import LessonPlanner from './pages/LessonPlanner';
+import SnapSolve from './pages/SnapSolve';
 
 function App() {
   return (
@@ -26,6 +28,8 @@ function App() {
         <Route path="teacher" element={<TeacherDashboard />} />
         <Route path="assignment-generator" element={<AssignmentGenerator />} />
         <Route path="quiz-generator" element={<QuizGenerator />} />
+        <Route path="lesson-planner" element={<LessonPlanner />} />
+        <Route path="snap-solve" element={<SnapSolve />} />
       </Route>
     </Routes>
   );

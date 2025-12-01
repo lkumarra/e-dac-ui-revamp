@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import HTMLFlipBook from 'react-pageflip';
-import { Typography } from 'antd';
+import { Typography, Button } from 'antd';
 
 const { Title, Paragraph } = Typography;
 
@@ -58,6 +58,28 @@ const Flipbook: React.FC<FlipbookProps> = ({ pages, width = 400, height = 500 })
         return () => window.removeEventListener('resize', handleResize);
     }, [width, height]);
 
+    const [isSpeaking, setIsSpeaking] = React.useState(false);
+
+    const handleReadAloud = (text: string) => {
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            setIsSpeaking(false);
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.onend = () => setIsSpeaking(false);
+        window.speechSynthesis.speak(utterance);
+        setIsSpeaking(true);
+    };
+
+    // Stop speaking when unmounting
+    React.useEffect(() => {
+        return () => {
+            window.speechSynthesis.cancel();
+        };
+    }, []);
+
     return (
         <div style={{
             display: 'flex',
@@ -67,7 +89,8 @@ const Flipbook: React.FC<FlipbookProps> = ({ pages, width = 400, height = 500 })
             width: '100%',
             overflow: 'hidden', // Prevent scrolling
             background: '#333',
-            borderRadius: 12
+            borderRadius: 12,
+            position: 'relative'
         }}>
             {/* @ts-ignore */}
             <HTMLFlipBook width={dimensions.width} height={dimensions.height} showCover={true} maxShadowOpacity={0.5}>
@@ -80,13 +103,25 @@ const Flipbook: React.FC<FlipbookProps> = ({ pages, width = 400, height = 500 })
                                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                             />
                         ) : (
-                            <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 20, textAlign: 'center' }}>
+                            <div style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 20, textAlign: 'center', position: 'relative' }}>
                                 {/* @ts-ignore */}
                                 {page.title && <Title level={4} style={{ fontSize: dimensions.width < 300 ? 16 : 20 }}>{page.title}</Title>}
                                 {/* @ts-ignore */}
                                 {page.body && <Paragraph style={{ fontSize: dimensions.width < 300 ? 12 : 14 }}>{page.body}</Paragraph>}
                                 {/* Fallback for simple string content */}
                                 {typeof page.content === 'string' && <Paragraph style={{ fontSize: dimensions.width < 300 ? 12 : 14 }}>{page.content}</Paragraph>}
+
+                                {(page.body || typeof page.content === 'string') && (
+                                    <div style={{ marginTop: 16 }}>
+                                        <Button
+                                            type="dashed"
+                                            size="small"
+                                            onClick={() => handleReadAloud(page.body || page.content as string)}
+                                        >
+                                            {isSpeaking ? 'Stop Reading' : 'Read Aloud'}
+                                        </Button>
+                                    </div>
+                                )}
                             </div>
                         )}
                     </Page>

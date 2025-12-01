@@ -1,7 +1,9 @@
 import React from 'react';
 import { Typography, Card, Row, Col, Button, Modal, Breadcrumb } from 'antd';
-import { PlayCircle, ChevronRight, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, PlayCircle, ChevronRight, Star, Camera } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import Flipbook from '../components/Flipbook';
+import StudyBuddy from '../components/StudyBuddy';
 import { classes, classContent } from '../data/mockData';
 import type { Subject, Chapter } from '../data/mockData';
 
@@ -12,6 +14,8 @@ const Learn: React.FC = () => {
     const [selectedSubject, setSelectedSubject] = React.useState<Subject | null>(null);
     const [selectedChapter, setSelectedChapter] = React.useState<Chapter | null>(null);
     const [showVideo, setShowVideo] = React.useState(false);
+    const [showDiagnosticModal, setShowDiagnosticModal] = React.useState(false);
+    const [learningPath, setLearningPath] = React.useState<'recovery' | 'challenge' | null>(null);
 
     const handleClassClick = (id: string) => {
         setSelectedClass(id);
@@ -163,29 +167,129 @@ const Learn: React.FC = () => {
             {/* View 3: Chapter Selection */}
             {selectedSubject && !selectedChapter && (
                 <div>
-                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: 24 }}>
-                        <Button icon={<ArrowLeft size={16} />} onClick={goBackToSubjects} style={{ marginRight: 16 }} />
-                        <Title level={2} style={{ margin: 0 }}>{selectedSubject.title} - Chapters</Title>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                            <Button icon={<ArrowLeft size={16} />} onClick={goBackToSubjects} style={{ marginRight: 16 }} />
+                            <Title level={2} style={{ margin: 0 }}>{selectedSubject.title} - Chapters</Title>
+                        </div>
+                        <div style={{ display: 'flex', gap: 12 }}>
+                            <Button
+                                icon={<Camera size={16} />}
+                                onClick={() => navigate('/snap-solve')}
+                            >
+                                Snap & Solve
+                            </Button>
+                            <Button
+                                type="primary"
+                                style={{ background: '#722ed1', borderColor: '#722ed1' }}
+                                onClick={() => setShowDiagnosticModal(true)}
+                            >
+                                Take Diagnostic Assessment
+                            </Button>
+                        </div>
                     </div>
+
+                    {/* Adaptive Learning Banner */}
+                    {learningPath === 'recovery' && (
+                        <div style={{ background: '#fff1f0', border: '1px solid #ffa39e', padding: '16px 24px', borderRadius: 12, marginBottom: 24, display: 'flex', alignItems: 'center' }}>
+                            <div style={{ fontSize: 24, marginRight: 16 }}>🛡️</div>
+                            <div>
+                                <Title level={4} style={{ margin: 0, color: '#cf1322' }}>Personalized Recovery Plan</Title>
+                                <Paragraph style={{ margin: 0 }}>We noticed you might need a refresher. We've highlighted the foundational chapters for you.</Paragraph>
+                            </div>
+                        </div>
+                    )}
+                    {learningPath === 'challenge' && (
+                        <div style={{ background: '#f6ffed', border: '1px solid #b7eb8f', padding: '16px 24px', borderRadius: 12, marginBottom: 24, display: 'flex', alignItems: 'center' }}>
+                            <div style={{ fontSize: 24, marginRight: 16 }}>🚀</div>
+                            <div>
+                                <Title level={4} style={{ margin: 0, color: '#389e0d' }}>Challenge Path Activated</Title>
+                                <Paragraph style={{ margin: 0 }}>Great job! We've unlocked advanced content to help you push your limits.</Paragraph>
+                            </div>
+                        </div>
+                    )}
+
                     <Row gutter={[16, 16]}>
-                        {selectedSubject.chapters.map((chapter) => (
-                            <Col xs={24} key={chapter.id}>
-                                <Card
-                                    hoverable
-                                    onClick={() => handleChapterClick(chapter)}
-                                    style={{ borderRadius: 12 }}
-                                >
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                        <div>
-                                            <Title level={4} style={{ margin: 0 }}>{chapter.title}</Title>
-                                            <Paragraph style={{ margin: 0, color: '#666' }}>{chapter.description}</Paragraph>
+                        {selectedSubject.chapters.map((chapter, index) => {
+                            // Simple recommendation logic for demo
+                            const isRecommended =
+                                (learningPath === 'recovery' && index === 0) || // Recommend first chapter for recovery
+                                (learningPath === 'challenge' && index === 1);  // Recommend second chapter for challenge
+
+                            return (
+                                <Col xs={24} key={chapter.id}>
+                                    <Card
+                                        hoverable
+                                        onClick={() => handleChapterClick(chapter)}
+                                        style={{
+                                            borderRadius: 12,
+                                            border: isRecommended ? '2px solid #1890ff' : '1px solid #f0f0f0',
+                                            background: isRecommended ? '#e6f7ff' : '#fff'
+                                        }}
+                                    >
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                            <div>
+                                                <div style={{ display: 'flex', alignItems: 'center' }}>
+                                                    <Title level={4} style={{ margin: 0 }}>{chapter.title}</Title>
+                                                    {isRecommended && (
+                                                        <span style={{
+                                                            marginLeft: 12,
+                                                            background: '#1890ff',
+                                                            color: '#fff',
+                                                            padding: '2px 8px',
+                                                            borderRadius: 12,
+                                                            fontSize: 12,
+                                                            fontWeight: 'bold'
+                                                        }}>
+                                                            RECOMMENDED
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <Paragraph style={{ margin: 0, color: '#666' }}>{chapter.description}</Paragraph>
+                                            </div>
+                                            <ChevronRight color="#ccc" />
                                         </div>
-                                        <ChevronRight color="#ccc" />
-                                    </div>
-                                </Card>
-                            </Col>
-                        ))}
+                                    </Card>
+                                </Col>
+                            );
+                        })}
                     </Row>
+
+                    {/* Diagnostic Modal */}
+                    <Modal
+                        title="Diagnostic Assessment Simulation"
+                        open={showDiagnosticModal}
+                        onCancel={() => setShowDiagnosticModal(false)}
+                        footer={null}
+                    >
+                        <Paragraph>Simulate a quiz result to see how the learning path adapts:</Paragraph>
+                        <div style={{ display: 'flex', gap: 16, marginTop: 24 }}>
+                            <Button
+                                block
+                                size="large"
+                                style={{ height: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', borderColor: '#ffa39e', color: '#cf1322', background: '#fff1f0' }}
+                                onClick={() => {
+                                    setLearningPath('recovery');
+                                    setShowDiagnosticModal(false);
+                                }}
+                            >
+                                <span style={{ fontSize: 18, fontWeight: 'bold' }}>Score: 40%</span>
+                                <span style={{ fontSize: 12 }}>Needs Improvement</span>
+                            </Button>
+                            <Button
+                                block
+                                size="large"
+                                style={{ height: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', borderColor: '#b7eb8f', color: '#389e0d', background: '#f6ffed' }}
+                                onClick={() => {
+                                    setLearningPath('challenge');
+                                    setShowDiagnosticModal(false);
+                                }}
+                            >
+                                <span style={{ fontSize: 18, fontWeight: 'bold' }}>Score: 90%</span>
+                                <span style={{ fontSize: 12 }}>Mastery</span>
+                            </Button>
+                        </div>
+                    </Modal>
                 </div>
             )}
 
@@ -232,6 +336,9 @@ const Learn: React.FC = () => {
                             />
                         </div>
                     </Modal>
+
+                    {/* AI Study Buddy */}
+                    <StudyBuddy />
                 </div>
             )}
         </div>

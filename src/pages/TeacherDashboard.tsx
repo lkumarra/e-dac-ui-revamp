@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, Row, Col, Statistic, Table, Button, Progress, Avatar } from 'antd';
-import { Users, BookOpen, CheckSquare, Clock, Plus } from 'lucide-react';
+import { Users, BookOpen, CheckSquare, Clock, Plus, Sparkles } from 'lucide-react';
 import TeacherCopilot from '../components/TeacherCopilot';
 
 const { Title, Paragraph } = Typography;
@@ -133,7 +133,7 @@ const TeacherDashboard: React.FC = () => {
 
             <Title level={4} style={{ marginBottom: 16, color: '#102542' }}>AI Tools</Title>
             <Row gutter={[24, 24]} style={{ marginBottom: 24 }}>
-                <Col xs={24} md={12}>
+                <Col xs={24} md={8}>
                     <Card
                         hoverable
                         style={{ borderRadius: 12, background: 'linear-gradient(135deg, #102542 0%, #2c5282 100%)' }}
@@ -148,7 +148,7 @@ const TeacherDashboard: React.FC = () => {
                         </Button>
                     </Card>
                 </Col>
-                <Col xs={24} md={12}>
+                <Col xs={24} md={8}>
                     <Card
                         hoverable
                         style={{ borderRadius: 12, background: 'linear-gradient(135deg, #52c41a 0%, #389e0d 100%)' }}
@@ -159,6 +159,21 @@ const TeacherDashboard: React.FC = () => {
                             <Paragraph style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>Generate engaging quizzes in seconds.</Paragraph>
                         </div>
                         <Button type="primary" size="large" href="/quiz-generator" style={{ background: '#fff', color: '#52c41a', border: 'none' }}>
+                            Try Now
+                        </Button>
+                    </Card>
+                </Col>
+                <Col xs={24} md={8}>
+                    <Card
+                        hoverable
+                        style={{ borderRadius: 12, background: 'linear-gradient(135deg, #722ed1 0%, #531dab 100%)' }}
+                        bodyStyle={{ padding: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                    >
+                        <div style={{ color: '#fff' }}>
+                            <Title level={4} style={{ color: '#fff', margin: 0 }}>Lesson Planner</Title>
+                            <Paragraph style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>Plan your lessons with AI assistance.</Paragraph>
+                        </div>
+                        <Button type="primary" size="large" href="/lesson-planner" style={{ background: '#fff', color: '#722ed1', border: 'none' }}>
                             Try Now
                         </Button>
                     </Card>

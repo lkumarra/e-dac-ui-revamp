@@ -92,6 +92,14 @@ const TeacherCopilot: React.FC = () => {
                     </div>
 
                     <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 16 }}>
+                        <div style={{ marginBottom: 12, display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
+                            <Button size="small" style={{ borderRadius: 12, fontSize: 12 }} onClick={() => setInputValue("Draft a lesson plan for Photosynthesis")}>
+                                📝 Draft Lesson Plan
+                            </Button>
+                            <Button size="small" style={{ borderRadius: 12, fontSize: 12 }} onClick={() => setInputValue("Create a quiz on Fractions")}>
+                                ❓ Create Quiz
+                            </Button>
+                        </div>
                         <div style={{ display: 'flex', gap: 8 }}>
                             <Input
                                 placeholder="Ask anything..."
