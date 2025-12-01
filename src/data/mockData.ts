@@ -1,6 +1,17 @@
 // Icons are used in Dashboard.tsx dynamically, but we store string names here.
 // import { BookOpen, LayoutDashboard, MessageSquare, Users } from 'lucide-react';
 
+// Dashboard Images
+import contentHomeImg from '../assets/dashboard/content_home_dashboard_1764597919235.png';
+import quizDashboardImg from '../assets/dashboard/quiz_dashboard_dashboard_1764597937002.png';
+import schoolIllumineImg from '../assets/dashboard/school_illumine_dashboard_1764597952877.png';
+import edacExaminatorImg from '../assets/dashboard/edac_examinator_dashboard_1764597982844.png';
+import wallsThatSpeakImg from '../assets/dashboard/walls_that_speak_dashboard_1764598000782.png';
+import parentingImg from '../assets/dashboard/parenting_dashboard_1764598019861.png';
+
+// Subject Images
+import mathCoverImg from '../assets/subjects/mathematics_cover_1764598884857.png';
+
 export const dashboardItems = [
     {
         id: '1',
@@ -8,7 +19,7 @@ export const dashboardItems = [
         description: 'Access your learning materials',
         icon: 'BookOpen',
         color: '#F47920', // Orange
-        image: '/src/assets/dashboard/content_home_dashboard_1764597919235.png'
+        image: contentHomeImg
     },
     {
         id: '2',
@@ -16,7 +27,7 @@ export const dashboardItems = [
         description: 'Gamified assessments',
         icon: 'LayoutDashboard',
         color: '#102542', // Navy
-        image: '/src/assets/dashboard/quiz_dashboard_dashboard_1764597937002.png'
+        image: quizDashboardImg
     },
     {
         id: '3',
@@ -24,7 +35,7 @@ export const dashboardItems = [
         description: 'School activities and updates',
         icon: 'School', // Lucide icon
         color: '#52c41a', // Green
-        image: '/src/assets/dashboard/school_illumine_dashboard_1764597952877.png'
+        image: schoolIllumineImg
     },
     {
         id: '4',
@@ -32,7 +43,7 @@ export const dashboardItems = [
         description: 'Examination portal',
         icon: 'FileCheck', // Lucide icon
         color: '#1890ff', // Blue
-        image: '/src/assets/dashboard/edac_examinator_dashboard_1764597982844.png'
+        image: edacExaminatorImg
     },
     {
         id: '5',
@@ -40,7 +51,7 @@ export const dashboardItems = [
         description: 'Interactive learning environment',
         icon: 'MessageSquare',
         color: '#722ed1', // Purple
-        image: '/src/assets/dashboard/walls_that_speak_dashboard_1764598000782.png'
+        image: wallsThatSpeakImg
     },
     {
         id: '6',
@@ -48,7 +59,7 @@ export const dashboardItems = [
         description: 'Young Children in This Millennium',
         icon: 'Users',
         color: '#eb2f96', // Pink
-        image: '/src/assets/dashboard/parenting_dashboard_1764598019861.png'
+        image: parentingImg
     },
 ];
 
@@ -83,7 +94,7 @@ export const classContent: Record<string, Subject[]> = {
         {
             id: 'math',
             title: 'Mathematics',
-            cover: '/src/assets/subjects/mathematics_cover_1764598884857.png',
+            cover: mathCoverImg,
             chapters: [
                 {
                     id: 'c1-m-ch1',
@@ -91,7 +102,7 @@ export const classContent: Record<string, Subject[]> = {
                     description: 'Introduction to counting and numbers.',
                     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
                     flipbookContent: [
-                        { type: 'image', content: '/src/assets/subjects/mathematics_cover_1764598884857.png' },
+                        { type: 'image', content: mathCoverImg },
                         { type: 'text', title: 'Chapter 1: Numbers', body: "Let's learn to count from 1 to 10!" },
                         { type: 'image', content: 'https://placehold.co/400x500/e6f7ff/102542?text=1+Apple' },
                         { type: 'text', title: 'Counting Objects', body: 'Count the apples on the left page.' },
@@ -131,7 +142,7 @@ export const classContent: Record<string, Subject[]> = {
         {
             id: 'math',
             title: 'Mathematics',
-            cover: '/src/assets/subjects/mathematics_cover_1764598884857.png',
+            cover: mathCoverImg,
             chapters: [
                 {
                     id: 'c5-m-ch1',
@@ -139,7 +150,7 @@ export const classContent: Record<string, Subject[]> = {
                     description: 'Understanding parts of a whole.',
                     videoUrl: 'https://www.youtube.com/embed/NybHckSEQBI',
                     flipbookContent: [
-                        { type: 'image', content: '/src/assets/subjects/mathematics_cover_1764598884857.png' },
+                        { type: 'image', content: mathCoverImg },
                         { type: 'text', title: 'Chapter 1: Fractions', body: 'A fraction represents a part of a whole.' },
                         { type: 'image', content: 'https://placehold.co/400x500/e6f7ff/1890ff?text=Pie+Chart' },
                     ]
