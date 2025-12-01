@@ -1,7 +1,6 @@
 import React from 'react';
 import { Card, Col, Row, Typography } from 'antd';
 import { dashboardItems } from '../data/mockData';
-import * as LucideIcons from 'lucide-react';
 
 const { Title, Paragraph } = Typography;
 
@@ -13,9 +12,6 @@ const Dashboard: React.FC = () => {
             </Title>
             <Row gutter={[24, 24]}>
                 {dashboardItems.map((item) => {
-                    // Dynamically get the icon component
-                    const IconComponent = (LucideIcons as any)[item.icon];
-
                     return (
                         <Col xs={24} sm={12} md={8} lg={8} key={item.id}>
                             <Card
@@ -23,31 +19,54 @@ const Dashboard: React.FC = () => {
                                 style={{
                                     height: '100%',
                                     textAlign: 'center',
-                                    borderTop: `4px solid ${item.color}`,
+                                    border: 'none',
+                                    borderRadius: 16,
+                                    overflow: 'hidden',
+                                    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                                 }}
                                 bodyStyle={{
+                                    padding: 0,
+                                    height: '100%',
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    padding: 32,
-                                    minHeight: 200,
                                 }}
                             >
                                 <div
                                     style={{
-                                        backgroundColor: `${item.color}20`, // 20% opacity
-                                        padding: 20,
-                                        borderRadius: '50%',
-                                        marginBottom: 20,
+                                        height: 200,
+                                        overflow: 'hidden',
+                                        position: 'relative',
                                     }}
                                 >
-                                    {IconComponent ? <IconComponent size={40} color={item.color} /> : null}
+                                    <img
+                                        alt={item.title}
+                                        src={item.image}
+                                        style={{
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            transition: 'transform 0.3s ease',
+                                        }}
+                                        onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
+                                        onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                                    />
+                                    <div
+                                        style={{
+                                            position: 'absolute',
+                                            bottom: 0,
+                                            left: 0,
+                                            right: 0,
+                                            height: '40%',
+                                            background: `linear-gradient(to top, ${item.color}cc, transparent)`,
+                                        }}
+                                    />
                                 </div>
-                                <Title level={4} style={{ marginBottom: 8, fontSize: 18 }}>
-                                    {item.title}
-                                </Title>
-                                <Paragraph type="secondary" style={{ marginBottom: 0 }}>{item.description}</Paragraph>
+                                <div style={{ padding: 24, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                                    <Title level={4} style={{ marginBottom: 8, fontSize: 18, color: '#102542' }}>
+                                        {item.title}
+                                    </Title>
+                                    <Paragraph type="secondary" style={{ marginBottom: 0 }}>{item.description}</Paragraph>
+                                </div>
                             </Card>
                         </Col>
                     );

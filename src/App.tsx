@@ -9,6 +9,8 @@ import Learn from './pages/Learn';
 import Noticeboard from './pages/Noticeboard';
 import Post from './pages/Post';
 import TeacherDashboard from './pages/TeacherDashboard';
+import AssignmentGenerator from './pages/AssignmentGenerator';
+import QuizGenerator from './pages/QuizGenerator';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="noticeboard" element={<Noticeboard />} />
         <Route path="post" element={<Post />} />
         <Route path="teacher" element={<TeacherDashboard />} />
+        <Route path="assignment-generator" element={<AssignmentGenerator />} />
+        <Route path="quiz-generator" element={<QuizGenerator />} />
       </Route>
     </Routes>
   );

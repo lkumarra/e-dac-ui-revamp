@@ -131,6 +131,40 @@ const TeacherDashboard: React.FC = () => {
                 </Col>
             </Row>
 
+            <Title level={4} style={{ marginBottom: 16, color: '#102542' }}>AI Tools</Title>
+            <Row gutter={[24, 24]} style={{ marginBottom: 24 }}>
+                <Col xs={24} md={12}>
+                    <Card
+                        hoverable
+                        style={{ borderRadius: 12, background: 'linear-gradient(135deg, #102542 0%, #2c5282 100%)' }}
+                        bodyStyle={{ padding: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                    >
+                        <div style={{ color: '#fff' }}>
+                            <Title level={4} style={{ color: '#fff', margin: 0 }}>Assignment Generator</Title>
+                            <Paragraph style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>Create comprehensive assignments instantly.</Paragraph>
+                        </div>
+                        <Button type="primary" size="large" href="/assignment-generator" style={{ background: '#fff', color: '#102542', border: 'none' }}>
+                            Try Now
+                        </Button>
+                    </Card>
+                </Col>
+                <Col xs={24} md={12}>
+                    <Card
+                        hoverable
+                        style={{ borderRadius: 12, background: 'linear-gradient(135deg, #52c41a 0%, #389e0d 100%)' }}
+                        bodyStyle={{ padding: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                    >
+                        <div style={{ color: '#fff' }}>
+                            <Title level={4} style={{ color: '#fff', margin: 0 }}>Quiz Generator</Title>
+                            <Paragraph style={{ color: 'rgba(255,255,255,0.8)', margin: 0 }}>Generate engaging quizzes in seconds.</Paragraph>
+                        </div>
+                        <Button type="primary" size="large" href="/quiz-generator" style={{ background: '#fff', color: '#52c41a', border: 'none' }}>
+                            Try Now
+                        </Button>
+                    </Card>
+                </Col>
+            </Row>
+
             <Row gutter={[24, 24]}>
                 <Col xs={24} lg={16}>
                     <Card title="Student Performance (Class 5A)" bordered={false} style={{ borderRadius: 12 }}>
